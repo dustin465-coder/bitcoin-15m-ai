@@ -25,7 +25,7 @@ assert.ok(relay.includes('url.pathname.startsWith("/kalshi/")'), "main Worker mu
 
 const mapping = worker.match(/function mapBtcIntentToKalshiV2\([\s\S]*?\n}\n/);
 assert.ok(mapping, "direction-to-order mapping must exist");
-const map = vm.runInNewContext("(" + mapping[0].replace(/^function mapBtcIntentToKalshiV2/, "function") + "; mapBtcIntentToKalshiV2)");
+const map = vm.runInNewContext("(" + mapping[0].replace(/^function mapBtcIntentToKalshiV2/, "function") + ")");
 assert.equal(map("entry", "UP").kalshiV2Side, "bid");
 assert.equal(map("entry", "DOWN").kalshiV2Side, "ask");
 assert.equal(map("exit", "UP").kalshiV2Side, "ask");
