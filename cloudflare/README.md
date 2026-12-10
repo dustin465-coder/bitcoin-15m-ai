@@ -13,7 +13,7 @@ This Worker safely connects the public GitHub Pages dashboard to Polymarket's au
    - `POLYMARKET_API_SECRET`
    - `POLYMARKET_PASSPHRASE`
 6. Save the settings. Cloudflare's default allowed website origin is already set in the Worker code to `https://dustin465-coder.github.io`.
-7. Your Worker URL will look similar to `https://btc-polybolt-twap-relay.dustin465.workers.dev`. Open that address with `/health` at the end; it should return `ok: true`.
+7. Your Worker URL will look similar to `https://btc-polybolt-twap-relay.dustin465.workers.dev`. Open that address with `/health` at the end; it should return `ok: true` plus safe setup checks showing whether PolyBolt credentials, Kalshi DEMO credentials, the dashboard token, and persistent risk storage are configured. It never reveals secret values.
 8. The dashboard is already configured to use `wss://btc-polybolt-twap-relay.dustin465.workers.dev/twap`; no URL editing is needed if you keep this Worker name and address.
 
 ## Also enable the GitHub recorder
