@@ -10,7 +10,6 @@ on:
       - "scripts/test-polybolt.mjs"
       - "scripts/record-checkpoints.mjs"
       - "cloudflare/polybolt-relay.js"
-      - "cloudflare/kalshi-demo.js"
       - "scripts/test-kalshi.mjs"
       - "cloudflare/wrangler.toml"
       - "cloudflare/README.md"
@@ -43,7 +42,6 @@ jobs:
           node --check scripts/test-index.mjs
           node --check scripts/test-polybolt.mjs
           node --check scripts/test-kalshi.mjs
-          node --check cloudflare/kalshi-demo.js
           node --check scripts/record-checkpoints.mjs
           node --check cloudflare/polybolt-relay.js
           node --check scripts/merge-rounds.mjs
