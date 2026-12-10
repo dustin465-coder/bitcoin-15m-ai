@@ -8,6 +8,13 @@ const main = scripts.map(match => match[1]).find(source => source.includes("cons
 assert.ok(main, "main dashboard script must exist");
 new vm.Script(main, { filename: "index.html:inline-script" });
 
+const htmlIds = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]));
+const referencedIds = [...main.matchAll(/\\$\\(["']([^"']+)["']\\)|getElementById\\(["']([^"']+)["']\\)/g)]
+  .map(match => match[1] || match[2]);
+const missingIds = [...new Set(referencedIds.filter(id => !htmlIds.has(id)))];
+assert.deepEqual(missingIds, [], "every JavaScript DOM reference must have a matching page element");
+
+
 for (const id of [
   "price", "countdown", "decisionCard", "signal", "signalReason",
   "marketChart", "kalshiDemoCard", "kalshiWorkerUrl", "kalshiAccessToken",
