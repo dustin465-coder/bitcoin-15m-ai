@@ -152,6 +152,20 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
  .header-tag{font-size:8px}
 }
 
+
+/* Focused dashboard cleanup: keep legacy elements in the DOM for script compatibility,
+   but remove unused experimental and diagnostic panels from the visible interface. */
+.oracle-meter,
+.decision-meta,
+#kalshiLifecycleCard,
+#kalshiLedgerCard,
+#kalshiPerformanceCard,
+#kalshiAutopilotPreview,
+#historicalReplayCard,
+#prospectiveDownCard {
+  display: none !important;
+}
+
 </style>
 </head>
 <body>
