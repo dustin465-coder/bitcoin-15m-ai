@@ -151,17 +151,43 @@ async function getRiskSnapshot(env) {
   const equity = cash + portfolioValue;
   if (![cash, portfolioValue, equity].every(Number.isFinite)) throw new Error("Could not safely calculate DEMO account equity.");
   const dayKey = utcDayKey();
-  const key = "risk:daily:" + dayKey;
-  let record = await env.BOT_STATE.get(key, "json");
-  if (!record) {
-    record = { day: dayKey, startingEquity: equity, createdAt: new Date().toISOString() };
-    await env.BOT_STATE.put(key, JSON.stringify(record));
-  } else if (!Number.isFinite(Number(record.startingEquity))) {
-    record.startingEquity = Number(record.startingBalance);
-    if (!Number.isFinite(record.startingEquity)) throw new Error("Saved daily risk baseline is invalid; automatic entries must remain disabled.");
-    await env.BOT_STATE.put(key, JSON.stringify(record));
+  let startingEquity;
+  let createdAt;
+  if (env.BOT_STATE) {
+    const key = "risk:daily:" + dayKey;
+    let record = await env.BOT_STATE.get(key, "json");
+    if (!record) {
+      record = { day: dayKey, startingEquity: equity, createdAt: new Date().toISOString() };
+      await env.BOT_STATE.put(key, JSON.stringify(record));
+    } else if (!Number.isFinite(Number(record.startingEquity))) {
+      record.startingEquity = Number(record.startingBalance);
+      if (!Number.isFinite(record.startingEquity)) throw new Error("Saved daily risk baseline is invalid; DEMO entries remain blocked.");
+      await env.BOT_STATE.put(key, JSON.stringify(record));
+    }
+    startingEquity = Number(record.startingEquity);
+    createdAt = record.createdAt || null;
+  } else if (env.DB) {
+    // The repository already provisions D1 as DB. Use it when a separate KV
+    // namespace has not been bound, so daily risk controls do not silently fail.
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS btc_bot_daily_risk (day TEXT PRIMARY KEY, starting_equity REAL NOT NULL, created_at TEXT NOT NULL)"
+    ).run();
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO btc_bot_daily_risk (day, starting_equity, created_at) VALUES (?1, ?2, ?3)"
+    ).bind(dayKey, equity, new Date().toISOString()).run();
+    const saved = await env.DB.prepare(
+      "SELECT starting_equity, created_at FROM btc_bot_daily_risk WHERE day = ?1"
+    ).bind(dayKey).all();
+    const row = saved && Array.isArray(saved.results) ? saved.results[0] : null;
+    if (!row || !Number.isFinite(Number(row.starting_equity))) {
+      throw new Error("Could not read the saved daily risk baseline from Cloudflare D1; DEMO entries remain blocked.");
+    }
+    startingEquity = Number(row.starting_equity);
+    createdAt = row.created_at || null;
+  } else {
+    throw new Error("Daily risk storage is unavailable. Add the configured D1 DB binding or BOT_STATE KV; DEMO entries remain blocked.");
   }
-  const drawdown = Math.max(0, Number(record.startingEquity) - equity);
+  const drawdown = Math.max(0, startingEquity - equity);
   const positionRows = positions.market_positions || [];
   const openPositions = positionRows.filter(p => Math.abs(Number(p.position_fp ?? 0)) > 0);
   const orderRows = orders.orders || [];
@@ -169,7 +195,7 @@ async function getRiskSnapshot(env) {
   return {
     environment: "DEMO",
     day: dayKey,
-    startingEquity: Number(record.startingEquity),
+    startingEquity,
     cashBalance: cash,
     portfolioValue,
     currentEquity: equity,
