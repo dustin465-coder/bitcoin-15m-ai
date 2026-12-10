@@ -7,6 +7,11 @@ const relay = worker;
 const wrangler = await fs.readFile("cloudflare/wrangler.toml", "utf8");
 
 assert.ok(worker.includes('const BASE = "https://external-api.demo.kalshi.co/trade-api/v2"'), "Kalshi API must be hard-locked to DEMO");
+assert.ok(worker.includes('service: "Bitcoin Signal and Kalshi DEMO relay"'), "health endpoint must identify the combined service");
+assert.ok(worker.includes("polyboltCredentialsConfigured: Boolean("), "health endpoint must report PolyBolt credential readiness without exposing secrets");
+assert.ok(worker.includes("kalshiDemoCredentialsConfigured: Boolean("), "health endpoint must report Kalshi DEMO credential readiness without exposing secrets");
+assert.ok(worker.includes("riskStorageConfigured: Boolean(env.BOT_STATE || env.DB)"), "health endpoint must report persistent risk storage readiness");
+
 assert.ok(worker.includes('url.pathname === "/kalshi/status"'), "account status endpoint must exist");
 assert.ok(worker.includes('url.pathname === "/kalshi/markets"'), "DEMO market discovery endpoint must exist");
 assert.ok(worker.includes('url.pathname === "/kalshi/market"'), "DEMO market quote endpoint must exist");
