@@ -1852,7 +1852,7 @@ function savePaperBot(){localStorage.setItem(PAPER_BOT_KEY,JSON.stringify(paperB
 function closePaperPosition(exitPrice,exitType,detail){
  const p=paperBot.position;if(!p)return;
  const price=Math.max(0,Math.min(1,exitPrice));
- const exitFee=exitType==="SETTLEMENT"?0:paperTakerFee(price,p.contracts,p.feeMultiplier??1);
+ const exitFee=String(exitType||"").includes("SETTLEMENT")?0:paperTakerFee(price,p.contracts,p.feeMultiplier??1);
  const proceeds=p.contracts*price-exitFee;
  const pnl=proceeds-p.cost;paperBot.bankroll+=proceeds;
  paperBot.trades.push({time:nowServer(),side:p.side,contracts:p.contracts,entry:p.entryPrice,exit:price,entryFee:p.entryFee||0,exitFee,pnl,exitType,round:p.round,detail:detail||""});
