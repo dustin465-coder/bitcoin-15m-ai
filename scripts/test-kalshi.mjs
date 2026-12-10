@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import vm from "node:vm";
 
-const worker = await fs.readFile("cloudflare/kalshi-demo.js", "utf8");
-const relay = await fs.readFile("cloudflare/polybolt-relay.js", "utf8");
+const worker = await fs.readFile("cloudflare/polybolt-relay.js", "utf8");
+const relay = worker;
 const wrangler = await fs.readFile("cloudflare/wrangler.toml", "utf8");
 
 assert.ok(worker.includes('const BASE = "https://external-api.demo.kalshi.co/trade-api/v2"'), "Kalshi API must be hard-locked to DEMO");
