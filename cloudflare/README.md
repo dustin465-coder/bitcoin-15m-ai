@@ -50,6 +50,8 @@ The dashboard now includes a separate Kalshi DEMO panel. The Worker is hard-code
    - `KALSHI_DEMO_PRIVATE_KEY`: the entire PEM private-key file contents, including the BEGIN/END lines.
 5. Deploy the Worker again so it uses the latest repository code. From the `cloudflare` folder, run `npx wrangler deploy` after signing in with `npx wrangler login`.
 6. In the dashboard's **Kalshi DEMO API Connection** panel, enter the Worker URL (for example, `https://btc-polybolt-twap-relay.<your-account>.workers.dev`) and the `BOT_ACCESS_TOKEN`, then choose **Connect Kalshi DEMO**.
+7. The supervised one-contract DEMO order test also requires persistent daily risk storage. The Worker uses the existing Cloudflare D1 binding named `DB` from `wrangler.toml`; if the Worker was configured manually in the Cloudflare dashboard, confirm that `DB` is bound to the `btc-market-history` database. A `BOT_STATE` KV binding is also supported. If neither persistent binding is available, DEMO entries are blocked for safety.
+
 
 ### What the panel can do
 
