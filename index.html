@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BTC AI Trading Desk</title>
+<title>Bitcoin Signal Desk</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark}
@@ -71,13 +71,66 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 .paper-stat strong{display:block;font-size:21px;margin-top:5px}
 .paper-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .paper-on{background:#246d56}.paper-off{background:#53636a}
+
+/* Refined dashboard layout */
+body{background:#0b1118;padding:24px;color:#edf4f7}
+main{max-width:1180px}
+.page-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:2px 0 22px;padding:2px 1px}
+.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:#7f9ba7;margin-bottom:7px}
+h1{font-size:clamp(27px,3.5vw,38px);letter-spacing:-1.2px;margin:0 0 5px}
+.page-sub{margin:0;color:#91a6b0;font-size:13px}
+.header-tag,.section-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #2b414c;background:#14232c;color:#b9cbd2;border-radius:999px;padding:8px 12px;font-size:10px;letter-spacing:.1em;font-weight:800;white-space:nowrap}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#56d6a5;box-shadow:0 0 10px #56d6a577}
+.top-grid{gap:14px}
+.metric,.card{background:#121e27;border:1px solid #263943;box-shadow:0 12px 32px #00000022}
+.metric{padding:19px;border-radius:15px}
+.metric-label{font-size:10px;letter-spacing:.13em;color:#8fa7b1}
+.big{font-size:clamp(25px,3vw,33px);letter-spacing:-.8px}
+.decision-card{margin:14px 0 18px;padding:25px 26px;border-radius:17px;background:linear-gradient(145deg,#172832,#111d26);border:1px solid #314752;box-shadow:0 16px 40px #00000030}
+.decision-card.buy-up{background:linear-gradient(145deg,#14352f,#111f27);border-color:#347c67}
+.decision-card.buy-down{background:linear-gradient(145deg,#382329,#1d1c27);border-color:#8b4b57}
+.decision-top{font-size:10px;letter-spacing:.14em}
+.decision-action{font-size:clamp(40px,6vw,58px);margin:17px 0 10px}
+.decision-reason{font-size:14px;color:#c5d4da}
+.decision-meta{gap:9px;margin-top:18px}
+.decision-meta>div{background:#0b151d88;border:1px solid #ffffff12;border-radius:10px;padding:10px 12px}
+.decision-meta .small{font-size:11px;color:#91a7b0}
+.decision-meta strong{font-size:14px}
+.signal-note{padding-top:10px;border-top:1px solid #ffffff12;color:#e2bd79}
+.card{padding:21px;border-radius:16px;margin:15px 0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-heading h2{font-size:16px;letter-spacing:-.2px;text-transform:none;color:#e4edf0;margin:0}
+.section-heading .eyebrow{margin-bottom:4px}
+.section-chip{font-size:9px;padding:7px 10px}
+#tradingview-chart{height:440px;min-height:360px;border:1px solid #263943}
+#autoPaperCard{margin-top:16px}
+.paper-grid{gap:10px;margin:15px 0}
+.paper-stat{background:#0c171f;border:1px solid #263943;border-radius:11px;padding:13px}
+.paper-stat strong{font-size:22px;letter-spacing:-.5px}
+.paper-controls{margin:14px 0}
+button{border-radius:9px;padding:10px 15px;font-size:12px}
+#paperBotToggle{background:#26785e}
+#paperBotReset{background:#354852}
+table{font-size:12px}
+td,th{padding:10px 8px}
+th{font-size:10px}
+footer{border-top:1px solid #263943;padding-top:14px;color:#80959f;font-size:11px}
+@media(max-width:620px){
+ body{padding:13px}
+ .page-header{align-items:flex-start;margin-bottom:17px}
+ .header-tag{padding:7px 9px;font-size:9px}
+ .card{padding:15px}
+ .decision-card{padding:18px}
+ #tradingview-chart{height:360px;min-height:320px}
+ .section-heading h2{font-size:15px}
+}
+
 </style>
 </head>
 <body>
 <main>
 
-<h1>Bitcoin AI trading desk</h1>
-<div class="page-sub">A cleaner view of BTC price action, model direction, timeframe readings, Kalshi quotes, and paper-trade results. The hourly chart is for visual context; the signal rules are shown separately.</div>
+<header class="page-header"><div><div class="eyebrow">MARKET DASHBOARD</div><h1>Bitcoin Signal Desk</h1><div class="page-sub">Live BTC market • 15-minute signal • hourly chart • paper-trading simulator</div></div><div class="header-tag"><span class="live-dot"></span> LIVE DATA</div></header>
 
 <div class="top-grid">
  <section class="metric">
@@ -94,13 +147,13 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 
 <section class="decision-card wait" id="decisionCard">
  <div class="decision-top">
-  <span>15-minute entry decision · DEMO / paper workflow</span>
+  <span>15-minute signal</span>
   <span class="pill" id="decisionState">Checking conditions</span>
  </div>
  <div class="decision-action yellow" id="signal">NO TRADE</div>
  <div class="decision-reason" id="signalReason">Waiting for live market data and indicator confirmation.</div>
  <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="soundToggle" type="button">Enable sound alerts</button><span class="small" id="soundStatus">Sound alerts off</span></div>
- <div class="small" style="margin-top:8px">The chart shows the hourly trend. The entry signal still uses the existing model rules; hourly confirmation has not yet been added to the trading logic.</div>
+ <div class="small signal-note" style="margin-top:8px">Important: the hourly chart is context only. The signal engine does not yet use the hourly trend as an entry filter.</div>
 
  <div class="oracle-meter">
   <div class="oracle-head">
@@ -171,8 +224,8 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </section>
 
 <section class="card">
-<h2>BTC/USD PRICE CHART · 1 HOUR</h2>
-<div class="small">Hourly BTC price action for the bigger-picture trend. Use the chart toolbar to zoom or inspect candles.</div>
+<div class="section-heading"><div><div class="eyebrow">MARKET CONTEXT</div><h2>Bitcoin price chart</h2></div><span class="section-chip">1 HOUR</span></div>
+<div class="small">Use this chart to see the bigger-picture direction. It does not currently control the entry signal.</div>
 <div id="tradingview-chart">
   <div class="tradingview-widget-container">
     <div class="tradingview-widget-container__widget"></div>
@@ -607,8 +660,8 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </section>
 
 <section class="card" id="autoPaperCard">
-<h2>MAIN AI BOT · KALSHI LIVE-MARKET PAPER TRADING</h2>
-<div class="small">Paper simulation only: no orders are sent. The bot follows the main dashboard action: BUY opens a position, HOLD keeps it open (or joins an already-active HOLD signal when you start the bot), and CASH OUT closes it. Entries use the selected Kalshi PRODUCTION market’s live UP/DOWN ask; exits use the corresponding live bid. $10 maximum position budget including estimated taker fee. If a fresh quote is unavailable, it will not trade.</div>
+<div class="section-heading"><div><div class="eyebrow">SIMULATED PERFORMANCE</div><h2>Paper-trading bot</h2></div><span class="section-chip">NO REAL ORDERS</span></div>
+<div class="small">This simulator does not place real trades. It follows the dashboard signal and uses available Kalshi market quotes to estimate entries and exits. Maximum simulated entry budget: $10 including estimated fees. If a fresh quote is unavailable, it will not trade.</div>
 <div class="paper-controls" style="margin-top:12px">
 <button id="paperBotToggle" class="paper-off" type="button">Start paper bot</button>
 <button id="paperBotReset" type="button">Reset demo account</button>
@@ -648,7 +701,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 
 <div id="error"></div>
 <footer>
-Research tool only. The Student-t probabilities are experimental and uncalibrated. The cloud tracker compares six fixed-time paper predictions with resolved Polymarket outcomes. No real trades are placed. HOLD/CASH OUT follows the last BUY suggestion stored in this browser, not a confirmed position. The browser uses legacy RTDS; the cloud recorder uses authenticated PolyBolt when credentials are configured.
+For research and simulation only. Signals and probability estimates are experimental and are not guaranteed to be accurate. Paper trading does not send real orders. The hourly chart is informational until hourly confirmation is added to the signal rules.
 </footer>
 </main>
 
