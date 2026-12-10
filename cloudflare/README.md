@@ -41,7 +41,7 @@ The dashboard now includes a separate Kalshi DEMO panel. The Worker is hard-code
 ### One-time setup
 
 1. Sign in to your **Kalshi DEMO** account at https://demo.kalshi.co/ (not your regular live account).
-2. Open **Account & security → API Keys**, create a key, and save both the Key ID and downloaded private-key PEM file. Kalshi cannot show the private key again after you leave the page.
+2. Open **Account & security → API Keys**, create a key, and save both the Key ID and downloaded private-key PEM file. Kalshi cannot show the private key again after you leave the page. **Important:** create this key while signed into `demo.kalshi.co`. A key from the regular live Kalshi account will fail against the DEMO API (typically HTTP 401).
 3. In Cloudflare, open **Workers & Pages → btc-polybolt-twap-relay → Settings → Variables and Secrets**.
 4. Add these three values as **Secrets**:
    - `BOT_ACCESS_TOKEN`: create a long, random password/token that you will enter into the dashboard.
