@@ -682,7 +682,18 @@ export default {
     }
 
     if (url.pathname === "/health" && request.method === "GET") {
-      return Response.json({ ok: true, service: "PolyBolt BTC and Gold relay" });
+      return Response.json({
+        ok: true,
+        service: "Bitcoin Signal and Kalshi DEMO relay",
+        kalshiEnvironment: "DEMO_ONLY",
+        integrations: {
+          polyboltCredentialsConfigured: Boolean(env.POLYMARKET_API_KEY && env.POLYMARKET_API_SECRET && env.POLYMARKET_PASSPHRASE),
+          kalshiDemoCredentialsConfigured: Boolean(env.KALSHI_DEMO_API_KEY_ID && env.KALSHI_DEMO_PRIVATE_KEY),
+          dashboardAccessTokenConfigured: Boolean(env.BOT_ACCESS_TOKEN),
+          riskStorageConfigured: Boolean(env.BOT_STATE || env.DB),
+          automaticOrderRoutingEnabled: false,
+        },
+      });
     }
 
     const isGold = url.pathname === "/gold";
