@@ -31,7 +31,7 @@ assert.ok(main.includes("function readSignalState()"), "dashboard must remember 
 assert.ok(main.includes('action="HOLD "+state.side'), "dashboard must provide a HOLD signal");
 assert.ok(main.includes('action="CASH OUT "+state.side'), "dashboard must provide a CASH OUT signal");
 assert.ok(main.includes("heldProbability<0.60"), "dashboard must use a defined weakening threshold for market-based exit signals");
-assert.ok(main.includes("dashboard does not know whether you bought"), "dashboard must disclose that it cannot confirm a real position");
+assert.ok(main.includes("dashboard does not know whether you entered"), "dashboard must disclose that it cannot confirm a real position");
 
 
 assert.ok(main.includes("async function refreshRoundReference()"), "late visitors must recover the current round opening reference");
