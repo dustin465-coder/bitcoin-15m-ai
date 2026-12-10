@@ -10,6 +10,8 @@ on:
       - "scripts/test-polybolt.mjs"
       - "scripts/record-checkpoints.mjs"
       - "cloudflare/polybolt-relay.js"
+      - "cloudflare/kalshi-demo.js"
+      - "scripts/test-kalshi.mjs"
       - "cloudflare/wrangler.toml"
       - "cloudflare/README.md"
       - ".github/workflows/checkpoint-recorder.yml"
@@ -40,6 +42,8 @@ jobs:
           node --check scripts/test-model.mjs
           node --check scripts/test-index.mjs
           node --check scripts/test-polybolt.mjs
+          node --check scripts/test-kalshi.mjs
+          node --check cloudflare/kalshi-demo.js
           node --check scripts/record-checkpoints.mjs
           node --check cloudflare/polybolt-relay.js
           node --check scripts/merge-rounds.mjs
@@ -52,6 +56,9 @@ jobs:
 
       - name: Test PolyBolt migration and secret separation
         run: node scripts/test-polybolt.mjs
+
+      - name: Test Kalshi DEMO integration and safety checks
+        run: node scripts/test-kalshi.mjs
 
   record:
     if: github.event_name != 'push'
