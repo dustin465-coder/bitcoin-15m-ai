@@ -1964,11 +1964,11 @@ $("recordButton").addEventListener("click",recordPrediction);
 renderJournal();
 setupSoundAlerts();
 setupPaperBot();
-refreshAutoTracker();
-setInterval(refreshAutoTracker,60000);
 
 activeRound=roundStart(nowServer());
 loadOpening(activeRound);
+refreshRoundReference();
+setInterval(refreshRoundReference,60000);
 
 async function start(){
  await syncServerTime();
