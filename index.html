@@ -2517,12 +2517,13 @@ async function kalshiPlaceOrder(side){
   const price=Number(document.getElementById("kalshiPrice").value);
   if(!ticker)throw new Error("Choose an open Bitcoin market first.");
   if(!Number.isFinite(price)||price<0.01||price>0.99)throw new Error("Enter a limit price from $0.01 to $0.99.");
-  const action=side==="bid"?"BUY YES":"SELL YES";
-  if(!confirm("Send one "+action+" contract to KALSHI DEMO at $"+price.toFixed(2)+"? This is a simulated order, not real money."))return;
-  const data=await kalshiApi("order",{method:"POST",body:JSON.stringify({ticker,side,count:1,price,confirmDemoOrder:true})});
-  const order=data.order||{};
-  kalshiSetMessage("Kalshi DEMO accepted the order. Order ID: "+(order.order_id||"returned")+" · filled "+(order.fill_count||"0")+" · remaining "+(order.remaining_count||"unknown"));
-  await Promise.all([kalshiLoadOrders(),kalshiLoadPositions()]);
+  // Route legacy YES buttons through the supervised one-contract DEMO flow.
+  // BUY YES is an UP entry; SELL YES is an UP exit. The server verifies
+  // market state, position, resting orders, account risk, and uses fill-or-kill.
+  document.getElementById("kalshiTestIntent").value=side==="bid"?"entry":"exit";
+  document.getElementById("kalshiTestDirection").value="UP";
+  document.getElementById("kalshiTestContractPrice").value=price.toFixed(2);
+  await kalshiSubmitSupervisedTestOrder();
  }catch(e){kalshiSetMessage(e.message,true);}
 }
 function setupKalshiDemo(){
