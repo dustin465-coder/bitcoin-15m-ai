@@ -39,6 +39,7 @@ assert.ok(!main.includes("function refreshAutoTracker()"), "removed V4 accuracy 
 const paperBot = main.slice(main.indexOf("function processPaperBot("), main.indexOf("function renderPaperBot("));
 assert.ok(paperBot.includes('action==="BUY UP"?"UP":action==="BUY DOWN"?"DOWN":null'), "paper bot must open positions only on BUY signals");
 assert.ok(!paperBot.includes('action==="HOLD UP"'), "HOLD must never open a new paper position");
+assert.ok(main.includes('String(exitType||"").includes("SETTLEMENT")?0:'), "official settlement payouts must not be charged a simulated exit fee");
 assert.ok(main.includes("No real orders are sent"), "paper trading must remain simulated");
 
 console.log("Dashboard inline JavaScript, core elements, round reference, and paper-entry rules passed.");
