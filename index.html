@@ -125,12 +125,40 @@ footer{border-top:1px solid #263943;padding-top:14px;color:#80959f;font-size:11p
  .section-heading h2{font-size:15px}
 }
 
+
+/* Navigation and account-panel polish */
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+.quick-nav{position:sticky;top:8px;z-index:20;display:flex;gap:7px;flex-wrap:wrap;padding:8px;margin:0 0 16px;border:1px solid #263943;border-radius:13px;background:#0d1821eF;backdrop-filter:blur(14px);box-shadow:0 8px 22px #0004}
+.quick-nav a{display:inline-flex;align-items:center;padding:8px 12px;border-radius:8px;text-decoration:none;color:#a9bdc5;font-size:11px;font-weight:750;transition:background .15s,color .15s}
+.quick-nav a:hover{background:#20333e;color:#fff}
+#kalshiDemoCard{scroll-margin-top:80px}
+#kalshiDemoCard .grid{gap:13px}
+#kalshiDemoCard label{display:block;color:#a9bbc2;font-size:12px;line-height:1.5}
+#kalshiDemoCard input,#kalshiDemoCard select{min-height:42px;font:inherit;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s}
+#kalshiDemoCard input:focus,#kalshiDemoCard select:focus{border-color:#5a9eac!important;box-shadow:0 0 0 3px #5a9eac22}
+#kalshiConnect{background:#287b61;min-width:150px}
+#kalshiRefresh{background:#304550}
+#kalshiDemoCard .paper-stat{min-width:0}
+#kalshiDemoCard .paper-stat>strong{font-size:14px;letter-spacing:.01em}
+#kalshiDemoCard .paper-stat .paper-stat strong{font-size:20px}
+#kalshiDemoCard .paper-controls{gap:7px}
+#kalshiDemoCard button{margin:2px}
+#autoPaperCard{scroll-margin-top:80px}
+@media(max-width:620px){
+ .quick-nav{top:4px;gap:4px;padding:6px}
+ .quick-nav a{font-size:10px;padding:8px 9px}
+ .page-header{gap:8px}
+ .page-sub{max-width:260px;line-height:1.5}
+ .header-tag{font-size:8px}
+}
+
 </style>
 </head>
 <body>
 <main>
 
 <header class="page-header"><div><div class="eyebrow">MARKET DASHBOARD</div><h1>Bitcoin Signal Desk</h1><div class="page-sub">Live BTC market • 15-minute signal • hourly chart • paper-trading simulator</div></div><div class="header-tag"><span class="live-dot"></span> LIVE DATA</div></header>
+<nav class="quick-nav" aria-label="Dashboard sections"><a href="#decisionCard">Overview</a><a href="#marketChart">Chart</a><a href="#kalshiDemoCard">Kalshi account</a><a href="#autoPaperCard">Paper bot</a></nav>
 
 <div class="top-grid">
  <section class="metric">
