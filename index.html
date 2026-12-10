@@ -202,7 +202,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
  <div class="decision-action yellow" id="signal">NO TRADE</div>
  <div class="decision-reason" id="signalReason">Waiting for live market data and indicator confirmation.</div>
  <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="soundToggle" type="button">Enable sound alerts</button><span class="small" id="soundStatus">Sound alerts off</span></div>
- <div class="small signal-note" style="margin-top:8px">Important: the hourly chart is context only. The signal engine does not yet use the hourly trend as an entry filter.</div>
+ <div class="small signal-note" style="margin-top:8px">Hourly trend is one of the technical confirmation inputs. The 15-minute TWAP estimate is experimental and has not yet been calibrated against a large, independent sample.</div>
 
  <div class="oracle-meter">
   <div class="oracle-head">
@@ -686,7 +686,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 <section class="card" id="autoPaperCard">
 <div class="section-heading"><div><div class="eyebrow">SIMULATED PERFORMANCE</div><h2>Paper-trading bot</h2></div><span class="section-chip">NO REAL ORDERS</span></div>
-<div class="small">This simulator does not place real trades. It follows the dashboard signal and uses available Kalshi market quotes to estimate entries and exits. Maximum simulated entry budget: $10 including estimated fees. If a fresh quote is unavailable, it will not trade.</div>
+<div class="small">This simulator never places real orders. It opens only on BUY signals (never HOLD), uses fresh Kalshi PRODUCTION quotes for simulated entries and exits, and records official Kalshi market settlement. Maximum simulated entry budget: $10 including estimated fees. If a fresh quote is unavailable, it will not trade.</div>
 <div class="paper-controls" style="margin-top:12px">
 <button id="paperBotToggle" class="paper-off" type="button">Start paper bot</button>
 <button id="paperBotReset" type="button">Reset demo account</button>
