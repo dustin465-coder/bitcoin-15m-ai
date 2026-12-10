@@ -22,7 +22,7 @@ assert.ok(worker.includes('op: "subscribe"'), "relay must subscribe upstream");
 assert.ok(worker.includes("window_seconds: 60"), "relay must request 60-second TWAP");
 assert.ok(worker.includes('status(server, "subscribed")'), "relay must report successful subscription");
 
-assert.ok(dashboard.includes('const POLYBOLT_RELAY_URL=""'), "dashboard must expose a blank relay URL setting");
+assert.ok(dashboard.includes('const POLYBOLT_RELAY_URL="wss://btc-polybolt-twap-relay.dustin465.workers.dev/twap"'), "dashboard must use the configured authenticated PolyBolt relay");
 assert.ok(dashboard.includes('msg.channel!=="price.crypto.twap"'), "dashboard must parse PolyBolt TWAP messages");
 assert.ok(dashboard.includes("handleTwapSample({"), "dashboard must pass PolyBolt sample payloads into the TWAP handler");
 assert.ok(dashboard.includes("Date.parse(sample.timestamp)") && dashboard.includes("timestamp>0&&timestamp<1e12"), "dashboard must normalize numeric and ISO timestamps");
