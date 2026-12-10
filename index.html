@@ -734,7 +734,7 @@ For research and simulation only. Signals and probability estimates are experime
 <script>
 const probabilityModel=window.BTCProbabilityModel;
 // Set this to the deployed Cloudflare Worker URL ending in /twap. Never put credentials here.
-const POLYBOLT_RELAY_URL="";
+const POLYBOLT_RELAY_URL="wss://btc-polybolt-twap-relay.dustin465.workers.dev/twap";
 const $=id=>document.getElementById(id);
 const money=n=>Number(n).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2});
 const pct=n=>(n*100).toFixed(1)+"%";
