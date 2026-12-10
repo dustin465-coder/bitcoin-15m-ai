@@ -73,7 +73,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 <main>
 
 <h1>Bitcoin AI trading desk</h1>
-<div class="page-sub">Hourly trend sets direction. The 15-minute signal looks for an entry. Kalshi prices and paper-trade results show whether the setup is actionable.</div>
+<div class="page-sub">A cleaner view of BTC price action, model direction, timeframe readings, Kalshi quotes, and paper-trade results. The hourly chart is for visual context; the signal rules are shown separately.</div>
 
 <div class="top-grid">
  <section class="metric">
@@ -96,7 +96,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
  <div class="decision-action yellow" id="signal">NO TRADE</div>
  <div class="decision-reason" id="signalReason">Waiting for live market data and indicator confirmation.</div>
  <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="soundToggle" type="button">Enable sound alerts</button><span class="small" id="soundStatus">Sound alerts off</span></div>
- <div class="small" style="margin-top:8px">The hourly trend is the direction filter. The 15-minute signal is the entry trigger. A disagreement or unclear hourly trend should mean WAIT.</div>
+ <div class="small" style="margin-top:8px">Hourly and shorter-timeframe readings are displayed for comparison. The hourly filter has not yet been wired into the entry rules, so treat this as a monitoring dashboard—not a completed hybrid strategy.</div>
 
  <div class="oracle-meter">
   <div class="oracle-head">
@@ -133,15 +133,15 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
  </div>
 
  <div class="decision-meta">
-  <div><span class="small">15-minute entry bias</span><strong id="decisionModel">--</strong></div>
+  <div><span class="small">Technical direction</span><strong id="decisionModel">--</strong></div>
   <div><span class="small">Technical score</span><strong id="decisionScore">--</strong></div>
-  <div><span class="small">Hourly trend filter</span><strong id="decisionConfirm">--</strong></div>
+  <div><span class="small">Model confirmations</span><strong id="decisionConfirm">--</strong></div>
   <div><span class="small">Chainlink price-to-beat</span><strong id="decisionBeat">--</strong></div>
   <div><span class="small">Experimental settlement chance</span><strong id="decisionProbability">--</strong></div>
  </div>
 </section>
 
-<section class="legacy-hidden" class="card">
+<section class="card legacy-hidden">
 <h2>POLYMARKET PRICE TO BEAT — CHAINLINK TWAP 60s</h2>
 <div class="small" id="twapStatus">Connecting to Polymarket's Chainlink feed...</div>
 <div class="small yellow" id="feedMigrationNote">The browser still uses Polymarket's legacy RTDS price stream. Polymarket marks RTDS as legacy; the authenticated PolyBolt replacement requires private CLOB API credentials. The cloud recorder uses PolyBolt when its GitHub secrets are configured and otherwise falls back to RTDS.</div>
@@ -209,7 +209,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 <div class="small">TradingView supplies this chart independently. The dashboard's signals and Kalshi quotes are calculated separately.</div>
 </section>
 
-<section class="legacy-hidden" class="card">
+<section class="card legacy-hidden">
 <h2>Why the model chose this direction</h2>
 <div class="grid">
  <div><div class="small">Underlying model bias</div><div class="big" id="modelBias">--</div></div>
@@ -219,7 +219,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 <div class="small">The technical score is supporting evidence, not a win probability. The experimental settlement estimate uses a Student-t model, robust 1-minute volatility, recent Chainlink TWAP drift and time remaining. Paper BUY requires at least 64% estimated confidence plus technical support. The estimate is not yet calibrated.</div>
 </section>
 
-<section class="legacy-hidden" class="card">
+<section class="card legacy-hidden">
 <h2>TECHNICAL INDICATORS</h2>
 <div class="grid">
 <div><div class="small">EMA 9 / 21</div><div class="big" id="emaRead">--</div></div>
@@ -246,7 +246,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 <div class="small yellow">Live indicators use a provisional, forming candle. Historical backtests continue to use completed candles only.</div>
 </section>
 
-<section class="legacy-hidden" class="card">
+<section class="card legacy-hidden">
 <h2>POLYMARKET CONTRACT PRICES</h2>
 <div class="small" id="marketStatus">Looking up current market...</div>
 <div class="grid" style="margin-top:12px">
@@ -256,7 +256,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 <div id="marketLink" class="small"></div>
 </section>
 
-<section class="legacy-hidden" class="card">
+<section class="card legacy-hidden">
 <h2>HISTORICAL BACKTEST</h2>
 <div class="small">Legacy technical-only diagnostic using the next Coinbase candle. It does not test the complete V3 BUY rules or official Polymarket settlement. Use the cloud tracker below as the authoritative V3 accuracy test.</div>
 <button id="backtestButton">Run Backtest</button>
@@ -268,7 +268,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </div>
 </section>
 
-<section class="legacy-hidden" class="card" id="historicalReplayCard">
+<section class="card legacy-hidden" id="historicalReplayCard">
 <h2>ACCELERATED HISTORICAL BTC REPLAY</h2>
 <div class="small">Downloads completed Coinbase BTC-USD 15-minute candles and replays the dashboard's existing technical score (EMA, RSI, MACD, Bollinger, VWAP, volume, momentum and support/resistance). Each signal is generated from candles available at that moment, then checked against the next candle. This is a technical-only historical test—not the complete live TWAP/Polymarket/Kalshi strategy.</div>
 <div class="paper-controls" style="margin-top:10px">
@@ -333,7 +333,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </div>
 </section>
 
-<section class="legacy-hidden" class="card" id="prospectiveDownCard">
+<section class="card legacy-hidden" id="prospectiveDownCard">
 <h2>PROSPECTIVE DOWN-ONLY VALIDATION · LOCKED RULES</h2>
 <div class="small">Connected to the main dashboard signal engine. This follows the same BUY UP, BUY DOWN, CASH OUT UP and CASH OUT DOWN decisions as the rest of the page. It does not run a separate DOWN-only model. Paper trade results are shared with the Kalshi-style paper bot and use live Kalshi DEMO quotes and estimated fees. No real orders are sent.</div>
 <div class="paper-controls" style="margin-top:9px">
