@@ -445,14 +445,14 @@ footer{border-top:1px solid #263943;padding-top:14px;color:#80959f;font-size:11p
 </section>
 
 
-<section class="card legacy-hidden" id="kalshiDemoCard">
- <h2>STAGE 2 · KALSHI DEMO ACCOUNT (NOT USED FOR PAPER TRADING)</h2>
- <div class="small">This is reserved for the later DEMO execution stage. The paper bot above reads live Kalshi PRODUCTION market data directly and does not need a DEMO account connection. Do not submit test orders while evaluating paper results.</div>
+<section class="card" id="kalshiDemoCard">
+ <div class="section-heading"><div><div class="eyebrow">ACCOUNT CONNECTION</div><h2>Kalshi DEMO login &amp; account</h2></div><span class="section-chip">DEMO ENVIRONMENT</span></div>
+ <div class="small">Connect your Kalshi DEMO account through your Cloudflare Worker to view its balance, markets, positions, orders and fills. This connection is separate from the paper-trading simulator above. It does not connect to your real-money Kalshi account.</div>
  <div class="grid" style="margin-top:14px">
   <label class="small">Cloudflare Worker URL
    <input id="kalshiWorkerUrl" type="url" placeholder="https://your-worker.workers.dev" autocomplete="url" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:8px;background:#101b22;border:1px solid #43545b;color:#edf3f4">
   </label>
-  <label class="small">Dashboard access token
+  <label class="small">Worker access token
    <input id="kalshiAccessToken" type="password" placeholder="Your Cloudflare BOT_ACCESS_TOKEN" autocomplete="off" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:8px;background:#101b22;border:1px solid #43545b;color:#edf3f4">
   </label>
  </div>
