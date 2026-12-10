@@ -45,6 +45,10 @@ a{color:#a9c8ff}
 #error{color:#ff8b8b;white-space:pre-wrap;font-size:13px}
 footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 .legacy-hidden{display:none!important}
+/* Keep the main screen focused on the live decision and paper bot. */
+#decisionCard .oracle-meter{display:none!important}
+#decisionBeat,#decisionProbability{display:none!important}
+#decisionBeat,#decisionProbability{display:none!important}
 #tradingview-chart{height:600px;min-height:480px;width:100%;border-radius:12px;overflow:hidden}
 .tradingview-widget-container{height:100%;width:100%}
 .tradingview-widget-container__widget{height:calc(100% - 28px);width:100%}
@@ -96,7 +100,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
  <div class="decision-action yellow" id="signal">NO TRADE</div>
  <div class="decision-reason" id="signalReason">Waiting for live market data and indicator confirmation.</div>
  <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="soundToggle" type="button">Enable sound alerts</button><span class="small" id="soundStatus">Sound alerts off</span></div>
- <div class="small" style="margin-top:8px">Hourly and shorter-timeframe readings are displayed for comparison. The hourly filter has not yet been wired into the entry rules, so treat this as a monitoring dashboard—not a completed hybrid strategy.</div>
+ <div class="small" style="margin-top:8px">The chart shows the hourly trend. The entry signal still uses the existing model rules; hourly confirmation has not yet been added to the trading logic.</div>
 
  <div class="oracle-meter">
   <div class="oracle-head">
@@ -233,7 +237,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </div>
 </section>
 
-<section class="card">
+<section class="card legacy-hidden">
 <h2>MULTI-TIMEFRAME CONFIRMATION</h2>
 <div class="grid">
 <div><div class="small">1 MINUTE</div><div class="big" id="tf1">--</div></div>
@@ -359,7 +363,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </div>
 </section>
 
-<section class="card">
+<section class="card legacy-hidden">
 <h2>V4 CHECKPOINT ACCURACY TRACKER</h2>
 <div class="small" id="v4Status">Waiting for the first six-checkpoint cloud collection...</div>
 <div class="grid" style="margin-top:12px">
@@ -388,7 +392,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </section>
 
 
-<section class="card" id="kalshiDemoCard">
+<section class="card legacy-hidden" id="kalshiDemoCard">
  <h2>STAGE 2 · KALSHI DEMO ACCOUNT (NOT USED FOR PAPER TRADING)</h2>
  <div class="small">This is reserved for the later DEMO execution stage. The paper bot above reads live Kalshi PRODUCTION market data directly and does not need a DEMO account connection. Do not submit test orders while evaluating paper results.</div>
  <div class="grid" style="margin-top:14px">
@@ -548,7 +552,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
  <div class="small yellow" style="margin-top:12px">Safety limits: DEMO host is hard-coded in the Worker; exactly 1 contract per order; limit price must be $0.01–$0.99; each order requires a confirmation prompt. The existing paper bot does not send Kalshi orders automatically yet.</div>
 </section>
 
-<section class="card" id="kalshiAutopilotPreview">
+<section class="card legacy-hidden" id="kalshiAutopilotPreview">
 <h2>KALSHI DEMO AUTOPILOT · DECISION-ONLY TEST</h2>
 <div class="small">Stage 1: watches the model and live Kalshi quotes while this page is open. It does NOT place orders yet.</div>
 <div class="paper-controls" style="margin-top:12px">
@@ -629,7 +633,7 @@ footer{font-size:12px;color:#8fa3a8;line-height:1.6;margin:22px 0}
 </div>
 </section>
 
-<section class="card">
+<section class="card legacy-hidden">
 <h2>PAPER TRADING JOURNAL</h2>
 <div class="small">Local journal only. Its result is a Coinbase candle proxy; the cloud tracker above is the authoritative Polymarket-settled accuracy record.</div>
 <button id="recordButton">Record Current Signal</button>
