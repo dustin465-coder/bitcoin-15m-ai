@@ -7,7 +7,7 @@ This Worker safely connects the public GitHub Pages dashboard to Polymarket's au
 1. Open the [Cloudflare Dashboard](https://dash.cloudflare.com/) and go to **Workers & Pages**.
 2. Choose **Create application** → **Create Worker**. Name it `btc-polybolt-twap-relay` and deploy the starter Worker.
 3. Open the new Worker and choose **Edit code** (or **Quick Edit**).
-4. In this GitHub repository, open `cloudflare/polybolt-relay.js`. Copy that file's complete contents, replace the starter code in Cloudflare, and choose **Save and deploy**.
+4. In this GitHub repository, open `cloudflare/polybolt-relay.js`. Copy that file's complete contents, replace the starter code in Cloudflare, and choose **Save and deploy**. The file now contains both the TWAP relay and Kalshi DEMO API routes; no second Worker source file is needed.
 5. Open the Worker **Settings** → **Variables and Secrets**. Add these three values as **Secrets**, one at a time:
    - `POLYMARKET_API_KEY`
    - `POLYMARKET_API_SECRET`
